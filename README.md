@@ -1,339 +1,156 @@
-# ScrewFast
+# Site de l'agence — squelette
 
-![ScrewFast landing page](https://github.com/mearashadowfax/ScrewFast/assets/125820963/cdf299bd-414a-4a2d-baf0-d188bb4709c7)
+Base : [ScrewFast](https://github.com/mearashadowfax/ScrewFast) (MIT), commit `42a4355`, dépouillé.
+Astro 7 · Tailwind 4 · aucun framework d'interface, pas de base de données.
 
-ScrewFast is an open-source website template built with [Astro](https://astro.build/), [Tailwind CSS](https://tailwindcss.com/), and [Preline UI](https://preline.co/). You get a landing page, blog, product pages, and a full documentation site in one repo, so you can launch a complete web presence by editing content and props instead of building pages from scratch. Unlike single-purpose landing or blog themes, it ships with SEO metadata, i18n, security headers, and CI already wired up.
-
-Live demo: [screwfast.uk](https://screwfast.uk)
-
-- **Four site types in one.** Landing page, blog, product catalog, and [Starlight](https://starlight.astro.build/) docs, all sharing one layout, navbar, and footer.
-- **Ready-made components.** Page sections (hero, features, pricing, testimonials, FAQ, mega menu) and UI pieces (cards, forms, modals, buttons, icons).
-- **Multilingual out of the box.** English and French marketing pages; docs in 7 languages (en, de, es, fa, fr, ja, zh-CN) with RTL support. Only need one language? Use the [`monolingual-site`](https://github.com/mearashadowfax/ScrewFast/tree/monolingual-site) branch.
-- **SEO handled.** Centralized title/description/Open Graph config, JSON-LD structured data, generated sitemap and `robots.txt`.
-- **Production-hardened.** Content Security Policy and other security headers via `vercel.json`, post-build HTML minification, and a CI pipeline that type-checks, builds, and smoke-tests every push.
-- **Current stack.** Astro 7, Tailwind CSS 4, Preline 5, TypeScript 6. Dependabot keeps it that way.
-- **AI-assistant friendly.** [`AI_GUIDE.md`](AI_GUIDE.md) tells Cursor, Copilot, and Claude where things live and which conventions to follow.
-- **MIT licensed.** 1.4k stars and 380+ forks on GitHub.
-
-Pages are composed from sections with plain props:
-
-```astro
----
-import MainLayout from '@/layouts/MainLayout.astro';
-import HeroSection from '@components/sections/landing/HeroSection.astro';
----
-
-<MainLayout title="Acme Tools">
-  <HeroSection
-    title="Equip Your Projects with Acme"
-    subTitle="Top-quality hardware tools for every project need."
-    primaryBtn="Start Exploring"
-    primaryBtnURL="/products"
-  />
-</MainLayout>
-<!-- Renders a full page with navbar, hero, and footer -->
-```
-
----
-
-## Table of Contents
-
-- [Getting Started](#getting-started)
-- [Make It Yours](#make-it-yours)
-  - [Site name, SEO, and Open Graph](#site-name-seo-and-open-graph)
-  - [Navigation and footer](#navigation-and-footer)
-  - [Pages and sections](#pages-and-sections)
-  - [Blog, products, and insights](#blog-products-and-insights)
-  - [Documentation (Starlight)](#documentation-starlight)
-  - [Languages](#languages)
-  - [Icons](#icons)
-- [Deployment](#deployment)
-- [Project Structure](#project-structure)
-- [Under the Hood](#under-the-hood)
-  - [Smooth scrolling (Lenis)](#smooth-scrolling-lenis)
-  - [Animations (GSAP)](#animations-gsap)
-  - [Hidden scrollbar](#hidden-scrollbar)
-  - [SEO and structured data](#seo-and-structured-data)
-  - [Forms](#forms)
-  - [robots.txt and sitemap](#robotstxt-and-sitemap)
-  - [Markdown, MDX, and image pasting](#markdown-mdx-and-image-pasting)
-  - [HTML minification](#html-minification)
-  - [Security headers](#security-headers)
-  - [Formatting](#formatting)
-- [More from the Author](#more-from-the-author)
-- [Contributing](#contributing)
-- [License](#license)
-
----
-
-## Getting Started
-
-You need **Node.js 22** and **pnpm 9 or newer** (the versions CI uses).
-
-**1. Create your repo.** Click **Use this template** at the top of the [GitHub page](https://github.com/mearashadowfax/ScrewFast), or clone directly:
-
-```bash
-git clone https://github.com/mearashadowfax/ScrewFast.git my-site
-cd my-site
-```
-
-**2. Install dependencies:**
+## Démarrer
 
 ```bash
 pnpm install
 ```
 
-**3. Start the dev server:**
-
 ```bash
 pnpm dev
 ```
 
-Open <http://localhost:4321>. Edits to any file reload the page.
-
-**4. Build for production:**
-
 ```bash
-pnpm build
+pnpm build && pnpm test:smoke && pnpm test:ready
 ```
 
-This runs `astro check` (type-checking), builds the site into `dist/`, and minifies the HTML. Preview the result with `pnpm preview`, or run `pnpm test:smoke` to serve `dist/` and verify the key routes respond.
+`pnpm build` enchaîne `astro check` (types), la construction et la minification.
 
-> [!TIP]
-> Only need one language? The [`monolingual-site`](https://github.com/mearashadowfax/ScrewFast/tree/monolingual-site) branch has the French pages and i18n plumbing removed.
+**Deux vérifications, deux rôles.** `pnpm test:smoke` contrôle l'intégrité
+technique du build — les 8 pages, leur titre, leur description, et surtout la
+présence en clair du téléphone, de l'e-mail et du lien de réservation sur
+`/rendez-vous/`. Il doit rester vert en permanence.
 
----
+`pnpm test:ready` contrôle si le site est publiable : il cherche les valeurs
+d'attente (domaine d'exemple, « à compléter », téléphone fictif, identifiant
+Cal.com fictif). **Il est rouge par construction tant que le contenu réel n'a
+pas été saisi** — c'est son travail. La liste du tableau ci-dessous devient
+ainsi une vérification exécutable plutôt qu'une liste qu'on oublie.
 
-## Make It Yours
+`pnpm icons` régénère le favicon et l'icône PWA depuis
+`scripts/generate-icons.mjs`.
 
-### Site name, SEO, and Open Graph
+## 🔴 À faire avant toute mise en ligne
 
-Everything site-wide lives in [`src/data_files/constants.ts`](src/data_files/constants.ts):
+Le site est fonctionnel mais **il ne doit pas être publié en l'état**.
 
-```ts
-export const SITE = {
-  title: 'ScrewFast',
-  tagline: 'Top-quality Hardware Tools',
-  description: '...',
-  url: 'https://screwfast.uk',
-  author: 'Emil Gulamov',
-};
+| # | Quoi | Où |
+|---|---|---|
+| 1 | Nom de l'agence, domaine, coordonnées réelles | `src/data_files/constants.ts` (`SITE`, `CONTACT`) |
+| 2 | Même domaine dans la config | `astro.config.mjs` (`site`) |
+| 3 | Identifiant Cal.com réel | `src/data_files/constants.ts` (`BOOKING.calLink`) |
+| 4 | Prénoms, noms, parcours et **photos** des deux associés | `src/copy/fr.ts` → `agence.membres` |
+| 5 | Mentions légales complètes (SIRET, régime de TVA, hébergeur, médiateur) | `src/copy/fr.ts` → `legal.mentions` |
+| 6 | Politique de confidentialité : nommer chaque sous-traitant et les transferts hors UE | `src/copy/fr.ts` → `legal.confidentialite` |
+| 7 | Comptes sociaux réels, ou retirer les liens | `src/data_files/navigation.ts` |
+| 8 | Vrai logo et vraie icône | `src/components/BrandLogo.astro`, `scripts/generate-icons.mjs` |
 
-export const OG = { image: ogImageSrc };
-```
+`pnpm test:ready` couvre les points 1 à 4 et 8 de ce tableau. Les points 5 et 6
+(mentions légales et politique de confidentialité) demandent une relecture
+humaine qu'aucun test ne remplace.
 
-Per-locale text (site description, Open Graph title/description) lives in the copy tables under [`src/copy/`](src/copy/). Change `SITE`, and every page's `<head>` picks it up. Also update `site` in [`astro.config.mjs`](astro.config.mjs) so the sitemap and `robots.txt` point at your domain.
-
-### Navigation and footer
-
-Link structure (ids, unlocalised paths, social URLs) lives once in [`src/data_files/navigation.ts`](src/data_files/navigation.ts); the label for each id lives in the `nav` block of each copy table, [`src/copy/en.ts`](src/copy/en.ts) and [`src/copy/fr.ts`](src/copy/fr.ts). The Navbar and Footer prefix paths for the current locale:
-
-```ts
-// src/data_files/navigation.ts
-export const navLinks = [
-  { id: 'home', path: '/' },
-  { id: 'products', path: '/products' },
-  { id: 'blog', path: '/blog' },
-];
-export const footerSections = [
-  { id: 'company', links: [{ id: 'careers', path: '#', badge: 'hiring' }] },
-];
-
-// src/copy/en.ts
-nav: {
-  labels: { home: 'Home', products: 'Products', blog: 'Blog' },
-  footer: { sectionTitles: { company: 'Company' }, links: { careers: 'Careers' } },
-},
-```
-
-Two navbars are included in `src/components/sections/navbar&footer/`: `Navbar.astro` (standard) and `NavbarMegaMenu.astro` (mega menu on the Services link, links in `src/data_files/mega_link.ts`). Swap them in [`src/layouts/MainLayout.astro`](src/layouts/MainLayout.astro).
-
-![ScrewFast mega menu](https://github.com/user-attachments/assets/690482af-f1a4-4ebf-be58-eca0b5862973)
-
-### Pages and sections
-
-Each route has one view in `src/views/` (for example [`HomeView.astro`](src/views/HomeView.astro)) that composes sections from `src/components/sections/` and passes content as props. The files in `src/pages/` and `src/pages/fr/` are one-line shells that render the view for their locale, so a page is edited once for every language.
-
-Views read their text from the copy tables in [`src/copy/`](src/copy/) (`home`, `services`, `contact`, …); edit those to change what a page says. Reusable data such as FAQs, features, and pricing tiers lives as JSON in `src/data_files/` and is exposed through the same tables as `data`.
-
-### Blog, products, and insights
-
-Content is Markdown/MDX in `src/content/{blog,products,insights}/{en,fr}/`. Schemas are defined in [`src/content.config.ts`](src/content.config.ts). A blog post looks like:
-
-```md
----
-title: "Maximizing Efficiency with ScrewFast's Cutting-Edge Tools"
-description: 'Innovating Construction Efficiency with Precision Tools & Support'
-author: 'Jacob'
-authorImage: '@/images/blog/jacob.avif'
-pubDate: 2024-02-06
-cardImage: '@/images/blog/post-1.avif'
-readTime: 4
-tags: ['tools', 'construction', 'workflow']
----
-
-Post body here.
-```
-
-Blog posts get social share buttons, a `localStorage` bookmark button, and a feedback widget (UI only, no back end). Insight pages get a table of contents with a scroll-progress indicator.
-
-### Documentation (Starlight)
-
-Docs live in `src/content/docs/` and are served by [Starlight](https://starlight.astro.build/) at `/welcome-to-docs/`. Sidebar, locales, and custom components are configured in the `starlight()` block of [`astro.config.mjs`](astro.config.mjs). Starlight brings search, dark mode, code highlighting, and responsive navigation.
-
-> [!IMPORTANT]
-> If the docs sidebar won't scroll, remove the Lenis `<script>` from `src/components/ui/starlight/Head.astro`.
-
-### Languages
-
-Marketing pages are file-based: `src/pages/` for English, `src/pages/fr/` for French, each rendering a shared view from `src/views/`. A `LanguagePicker` component switches between them. Everything locale-related lives in [`src/utils/locale.ts`](src/utils/locale.ts) (the locale list, `resolveLocale()`, `localePath()`, `alternatePaths()`); a middleware resolves the locale once per request and exposes it as `Astro.locals.locale`, with the matching copy table as `Astro.locals.copy`. UI strings live in [`src/copy/en.ts`](src/copy/en.ts) and [`src/copy/fr.ts`](src/copy/fr.ts); the French table is typed against the English one, so a missing translation fails `astro check`. Docs locales are configured in Starlight; guides and the welcome page are translated, other docs sections fall back to English.
-
-A static build can only have one `404.html` (English). A French 404 is also built at `/fr/404/`; the `rewrites` entry in [`vercel.json`](vercel.json) sends missing `/fr/…` paths to it (Vercel serves rewrites with a 200 status). On Netlify use a `_redirects` line instead: `/fr/* /fr/404/index.html 404`.
-
-### Icons
-
-SVG icons are centralized in [`src/components/ui/icons/icons.ts`](src/components/ui/icons/icons.ts) (45 included). Render one with:
-
-```astro
-<Icon name="tools" class="h-6 w-6 text-orange-400" />
-```
-
-Entries hold geometry only; size and colour come from the `class` you pass (every icon is coloured with `text-*` classes). `name` is typed, so a typo fails `astro check`. Add an entry to `icons.ts` to register a new icon.
-
----
-
-## Deployment
-
-`pnpm build` produces a static site in `dist/` that any static host can serve.
-
-- **Vercel:** [Deploy with Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmearashadowfax%2FScrewFast). The included [`vercel.json`](vercel.json) adds security headers and caching rules.
-- **Netlify:** [Deploy to Netlify](https://app.netlify.com/start/deploy?repository=https://github.com/mearashadowfax/ScrewFast).
-
----
-
-## Project Structure
+## Comment c'est organisé
 
 ```
 src/
-├── assets/
-│   ├── scripts/            # Lenis smooth scroll, demo form behaviour
-│   └── styles/             # global.css, lenis.css, Starlight overrides
-├── components/
-│   ├── Meta.astro          # Renders the <head> from utils/metadata.ts
-│   ├── ThemeIcon.astro     # Light/dark toggle
-│   ├── sections/           # Page sections: landing, features, pricing, navbar&footer, ...
-│   └── ui/                 # Buttons, cards, forms, icons, banners, ...
-├── content/
-│   ├── blog/  products/  insights/   # en/ and fr/ subfolders
-│   └── docs/                          # Starlight docs + translated locales
-├── copy/                   # en.ts / fr.ts: every UI and page string, typed
-├── data_files/             # constants.ts (SITE/OG), navigation.ts, mega_link.ts, faqs/features/pricing JSON
-├── images/                 # Imported and optimized by Astro
-├── layouts/
-│   └── MainLayout.astro    # Navbar + slot + footer, Meta, Lenis, Preline
-├── middleware.ts           # Sets Astro.locals.locale / .copy per request
-├── pages/                  # File-based routes; fr/ mirrors them, each a one-line shell
-│   ├── index.astro  blog/  products/  insights/  contact.astro  services.astro
-│   ├── 404.astro           # also built at fr/404/
-│   └── robots.txt.ts  manifest.json.ts  favicon.ico.ts
-├── views/                  # One view per route; the locale is a prop
-├── utils/                  # locale.ts, content.ts, metadata.ts, helpers
-└── content.config.ts       # Content collection schemas
-
-public/                     # Served as-is
-process-html.mjs            # Post-build HTML minifier
-scripts/smoke.mjs           # Serves dist/ and checks every marketing route in both locales
-vercel.json                 # Security headers and caching
-AI_GUIDE.md                 # Conventions for AI coding assistants
+  pages/          une route = 4 lignes, qui rend une vue
+  views/          une vue = la composition d'une page
+  components/
+    sections/agency/   composants écrits pour ce site
+    sections/, ui/     composants hérités du template
+  copy/fr.ts      TOUT le texte du site, en un seul fichier
+  data_files/     constantes, navigation
+  layouts/        MainLayout : <head>, navbar, footer
 ```
 
-Path aliases (`@components/*`, `@content/*`, `@data/*`, `@images/*`, `@scripts/*`, `@styles/*`, `@utils/*`, `@views/*`, `@/*`) are defined in [`tsconfig.json`](tsconfig.json).
+**Le texte ne vit jamais dans un composant.** Pour modifier une phrase, ouvrir
+`src/copy/fr.ts` et rien d'autre. Les seuils commerciaux (commission, ticket
+plancher, taux de closing, fenêtre d'attribution, délai de remboursement) sont
+dans `CRITERIA` (`src/data_files/constants.ts`) et injectés dans la copy : les
+changer à un seul endroit les met à jour sur toutes les pages.
 
----
+Le site est monolingue. La machinerie de locale est conservée (`src/utils/locale.ts`) :
+pour ajouter une langue, étendre `MARKETING_LOCALES`, créer la table de copy,
+et `astro check` signalera chaque clé manquante.
 
-## Under the Hood
+## Les pages
 
-### Smooth scrolling (Lenis)
+| Route | Rôle |
+|---|---|
+| `/` | Promesse, modèle de commission, filtre d'éligibilité, méthode, vidéos, extrait de FAQ |
+| `/methode` | Le processus en détail — il tient lieu de preuve tant qu'il n'y a pas de référence client |
+| `/qui-sommes-nous` | Les deux associés. Sans client à citer, c'est la seule chose vérifiable |
+| `/rendez-vous` | Critères d'éligibilité **puis** calendrier |
+| `/faq` | Dont la fenêtre d'attribution et la règle de remboursement |
+| `/mentions-legales`, `/confidentialite` | Obligatoire |
 
-[Lenis](https://lenis.dev/) is loaded from `src/assets/scripts/lenisSmoothScroll.js` in `MainLayout.astro` and in `src/components/ui/starlight/Head.astro`. Smooth scrolling can affect accessibility and performance on some devices, so test it with your audience.
+## Ajouter une vidéo
 
-To go back to native scrolling, delete this from both files:
+Étude de cas, présentation, extrait d'entretien : renseigner `VIDEOS` dans
+`src/data_files/constants.ts` (un exemple commenté y attend). **Tant que la
+liste est vide, la section n'existe pas dans le HTML** — pas de cadre vide ni
+de « bientôt disponible » en production.
 
-```astro
-<script>
-  import '@scripts/lenisSmoothScroll.js';
-</script>
-```
+Comme le calendrier, le lecteur ne part qu'au clic : la vignette est dessinée
+en local, sans miniature chargée depuis l'hébergeur, car cette seule image
+suffirait à lui signaler la visite. YouTube est lu via `youtube-nocookie.com`.
+Un hébergeur qui n'est ni YouTube ni Vimeo doit être ajouté en `frame-src`
+dans `vercel.json`, sinon la vidéo sera bloquée en production.
 
-### Animations (GSAP)
+## Trois choix à ne pas défaire
 
-[GSAP](https://gsap.com/) animates product and insight detail pages on load. The setup is in the `<script>` blocks of `src/components/sections/products/ProductDetail.astro` and `src/components/sections/insights/InsightDetail.astro`. Tweak the `gsap.from()` calls, or delete the script blocks to drop GSAP.
+**1. Le repli de contact est du HTML, pas du script.**
+Sur `/rendez-vous/`, le lien direct vers le calendrier, le téléphone et
+l'e-mail sont rendus côté serveur et restent visibles même quand le calendrier
+s'affiche. Les bloqueurs de publicité et les DNS filtrants bloquent couramment
+les iframes tierces : sans repli, un visiteur bloqué repart sans que personne
+ne le sache, et c'est l'unique chemin de conversion du site. Le test de fumée
+vérifie ce point à chaque construction.
 
-### Hidden scrollbar
+**2. Le calendrier ne se charge qu'au clic.**
+Rien n'est demandé à `app.cal.com` tant que le visiteur n'a pas appuyé sur
+« Afficher le calendrier » — vérifié : zéro requête vers cal.com au chargement,
+`window.Cal` indéfini, et exactement deux ressources après le clic. Le module
+est un tiers établi hors Union européenne susceptible de déposer ses propres
+cookies ; le charger d'office reviendrait à le faire sans que le visiteur
+l'ait voulu, sur le site d'une agence dont le métier est le traitement de
+données de prospection. La page y gagne aussi en poids pour qui vient
+seulement lire les critères.
 
-The scrollbar is hidden for a cleaner look. This can hurt usability for some users; to restore it, remove the `scrollbar-hide` class from `<html>` in `MainLayout.astro` and delete the `.scrollbar-hide` styles at the bottom of that file. For styled scrollbars, [tailwind-scrollbar](https://adoxography.github.io/tailwind-scrollbar/) is a good fit.
+**3. La page de rendez-vous filtre, elle ne convertit pas au maximum.**
+Les critères d'éligibilité sont affichés avant le calendrier, et l'accueil
+indique qui sera refusé. C'est volontaire : l'agence étant payée à la
+commission, un rendez-vous non éligible est du temps non payé. Déplacer les
+critères après le calendrier augmenterait les réservations et baisserait le
+revenu.
 
-### SEO and structured data
+## Sécurité et en-têtes
 
-A page tells `MainLayout` what it is (`title`, `description`, `section`, `kind`); [`src/utils/metadata.ts`](src/utils/metadata.ts) turns that into the full `<head>`: title with site suffix, description, Open Graph and Twitter tags (`title | section | site`), canonical, `hreflang` alternates, and schema.org JSON-LD with the site boilerplate filled in. The locale comes from the URL via the middleware, so pages never pass it, and they never write schema.org objects by hand:
+`vercel.json` porte une politique de sécurité de contenu qui autorise
+explicitement `app.cal.com` en `frame-src`, `script-src` et `connect-src`.
+**Sans cette autorisation, le calendrier ne se charge pas** — la politique du
+template, restreinte à `'self'`, l'aurait bloqué silencieusement. En cas de
+changement d'hébergeur, ces en-têtes doivent être reportés.
 
-```astro
-<MainLayout
-  title="Example Page"
-  description="What this page is about."
-  section="Insights"
-  kind={{ type: 'Article', image: post.data.cardImage.src }}
->
-  ...
-</MainLayout>
-```
+Les dépendances ont été installées avec `--ignore-scripts` et le dépôt a été
+cloné sur un commit épinglé. ScrewFast ne publie ni tag ni version : la mise à
+jour se fait en comparant avec `main`, pas en suivant une version.
 
-`kind` is `WebPage` (default), `BlogPosting`, `Article` or `Product`. Add a new kind in `metadata.ts`, or extra tags in [`Meta.astro`](src/components/Meta.astro).
+## Ce qui a été retiré du template
 
-### Forms
+Starlight et sa documentation, les collections produits / insights / blog,
+l'authentification de démonstration, la tarification, les témoignages, le
+second jeu de pages en anglais, le sélecteur de langue, le formulaire de
+contact factice et le champ de newsletter du pied de page. Les dépendances
+devenues inutiles (`@astrojs/starlight`, `@astrojs/mdx`, `gsap`, `clipboard`,
+`astro-vtbot`) ont été désinstallées.
 
-The contact, newsletter and sign-in/up/recover forms are placeholders wrapped in [`DemoForm.astro`](src/components/ui/forms/DemoForm.astro), which intercepts submit, validates, shows a per-locale success message and resets. To wire a real backend, replace the `<DemoForm>` wrapper with a `<form action=…>` (or your provider's snippet) and drop the `successMessage`; the inputs inside are plain HTML fields.
-
-### robots.txt and sitemap
-
-[`src/pages/robots.txt.ts`](src/pages/robots.txt.ts) generates `robots.txt` at build time and links to the sitemap produced by `@astrojs/sitemap`. Both derive the domain from `site` in `astro.config.mjs`.
-
-### Markdown, MDX, and image pasting
-
-`@astrojs/mdx` is enabled, so content files can be `.md` or `.mdx`. The included [`.vscode/settings.json`](.vscode/settings.json) lets you paste or drag an image into a content file while holding <kbd>Shift</kbd>: VS Code copies it to `src/images/content/<file-name>/` and inserts the Markdown link.
-
-### HTML minification
-
-`pnpm build` finishes by running [`process-html.mjs`](process-html.mjs), which minifies every HTML file in the build output with `html-minifier-terser`.
-
-### Security headers
-
-[`vercel.json`](vercel.json) sets `Content-Security-Policy`, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and caching headers. Adjust the CSP if you add third-party scripts or image hosts.
-
-### Formatting
-
-Prettier with `prettier-plugin-astro` and `prettier-plugin-tailwindcss` (class sorting) is configured in [`.prettierrc`](.prettierrc). Run `pnpm format:fix` locally; CI runs `pnpm format:check`.
-
----
-
-## More from the Author
-
-Other things I've built with Astro:
-
-- **[Stukko](https://stukko.app/)**: free renovation calculators for tile, paint, wallpaper, flooring, plaster, and concrete.
-- **[OpenStove](https://openstove.org/)**: a community recipe platform with no ads, contributed through GitHub.
-- **[DataNova](https://data-nova.vercel.app/)**: a follow-up to ScrewFast with Keystatic CMS and database support.
-- **[Domus Picturae](https://domus-picturae.vercel.app/)**: a multilingual template for art galleries.
-
-## Contributing
-
-- **Bugs and ideas:** open an [issue](https://github.com/mearashadowfax/ScrewFast/issues) or start a [discussion](https://github.com/mearashadowfax/ScrewFast/discussions/new/choose).
-- **Pull requests:** welcome. Run `pnpm format:fix` and `pnpm build` before submitting.
-
-See [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
-
-## License
-
-MIT. See [LICENSE](LICENSE).
-
-The company, products, and logos shown are fictional or used for demonstration only and should be replaced in your site.
+Le logotype et l'icône sont provisoires : le nom en toutes lettres
+(`src/components/BrandLogo.astro`) et une marque géométrique neutre
+(`pnpm icons`). Le template livrait son propre logo en favicon et son propre
+nom dans le manifeste PWA — invisible sur une capture d'écran, présent dans
+l'onglet de chaque page. `pnpm test:ready` échoue désormais si la chaîne
+« ScrewFast » réapparaît où que ce soit dans le site construit.

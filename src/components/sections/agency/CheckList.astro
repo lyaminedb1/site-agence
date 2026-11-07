@@ -1,0 +1,50 @@
+---
+import Icon from '@components/ui/icons/Icon.astro';
+import type { IconName } from '@components/ui/icons/icons';
+
+/**
+ * Une liste à puces avec icône. Utilisée pour les critères d'éligibilité et
+ * pour ce qu'il faut préparer avant l'appel.
+ */
+interface Props {
+  title: string;
+  subTitle?: string;
+  items: string[];
+  icon?: IconName;
+}
+
+const { title, subTitle, items, icon = 'checkCircle' } = Astro.props;
+---
+
+<section class="mx-auto max-w-[85rem] px-4 py-8 sm:px-6 lg:px-8">
+  <div class="max-w-(--breakpoint-md)">
+    <h2
+      class="mb-4 text-2xl font-bold tracking-tight text-balance text-neutral-800 sm:text-3xl dark:text-neutral-200"
+    >
+      {title}
+    </h2>
+    {
+      subTitle && (
+        <p class="mb-6 max-w-prose font-normal text-pretty text-neutral-600 dark:text-neutral-400">
+          {subTitle}
+        </p>
+      )
+    }
+    <ul class="grid gap-3">
+      {
+        items.map(item => (
+          <li class="flex gap-x-3">
+            <Icon
+              name={icon}
+              class="mt-0.5 h-5 w-5 shrink-0 text-orange-500"
+              title=""
+            />
+            <span class="text-pretty text-neutral-700 dark:text-neutral-300">
+              {item}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

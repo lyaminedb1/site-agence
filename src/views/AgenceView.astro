@@ -1,0 +1,44 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import MainSection from '@components/ui/blocks/MainSection.astro';
+import FeaturesGeneral from '@components/sections/features/FeaturesGeneral.astro';
+import ProseSection from '@components/sections/agency/ProseSection.astro';
+import HeroSectionAlt from '@components/sections/landing/HeroSectionAlt.astro';
+import { getCopy } from '@/copy';
+import { localePath, type MarketingLocale } from '@utils/locale';
+
+/**
+ * Page « qui sommes-nous ». Sans client ni ancienneté, c'est la seule chose
+ * vérifiable que le site offre : deux personnes nommées et visibles. Les
+ * placeholders doivent être remplacés par de vrais noms et de vraies photos,
+ * sans quoi la page produit l'effet inverse de celui recherché.
+ */
+interface Props {
+  locale: MarketingLocale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale).agence;
+---
+
+<MainLayout title={copy.title} description={copy.subTitle}>
+  <MainSection title={copy.title} subTitle={copy.subTitle} />
+
+  <FeaturesGeneral features={copy.membres} />
+
+  <ProseSection
+    title={copy.pourquoi.title}
+    content={copy.pourquoi.subTitle}
+  />
+
+  <ProseSection
+    title={copy.capacite.title}
+    content={copy.capacite.subTitle}
+  />
+
+  <HeroSectionAlt
+    title={copy.ctaBand.title}
+    subTitle={copy.ctaBand.subTitle}
+    url={localePath(locale, '/rendez-vous')}
+  />
+</MainLayout>

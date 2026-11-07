@@ -1,0 +1,103 @@
+---
+import Icon from '@components/ui/icons/Icon.astro';
+import type { VideoItem } from '@data/constants';
+
+/**
+ * Emplacement vidéo : étude de cas, présentation, extrait d'entretien.
+ *
+ * Trois partis pris :
+ *
+ * 1. **Rien ne s'affiche tant qu'aucune vidéo n'est déclarée.** Un cadre vide
+ *    ou un « bientôt disponible » sur un site qui n'a pas encore de référence
+ *    client coûte plus qu'il ne rapporte.
+ * 2. **Aucune requête vers l'hébergeur avant le clic.** La vignette est
+ *    dessinée en local — pas de miniature chargée depuis YouTube, puisque
+ *    cette seule image suffirait à signaler la visite au service. L'iframe
+ *    n'est insérée qu'au clic, comme le calendrier de réservation.
+ * 3. **YouTube est lu via youtube-nocookie.com**, qui limite le dépôt de
+ *    traceurs avant lecture.
+ */
+interface Props {
+  title: string;
+  subTitle?: string;
+  playLabel: string;
+  note: string;
+  videos: VideoItem[];
+}
+
+const { title, subTitle, playLabel, note, videos } = Astro.props;
+
+/** URL de lecture, construite côté serveur pour que le script reste muet. */
+function embedUrl(video: VideoItem): string {
+  const params = 'autoplay=1&rel=0';
+  return video.provider === 'vimeo'
+    ? `https://player.vimeo.com/video/${video.id}?${params}`
+    : `https://www.youtube-nocookie.com/embed/${video.id}?${params}`;
+}
+---
+
+{
+  videos.length > 0 && (
+    <section class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+      <div class="max-w-(--breakpoint-md)">
+        <h2 class="mb-4 text-3xl font-extrabold tracking-tight text-balance text-neutral-800 dark:text-neutral-200">
+          {title}
+        </h2>
+        {subTitle && (
+          <p class="mb-10 max-w-prose font-normal text-pretty text-neutral-600 sm:text-lg dark:text-neutral-400">
+            {subTitle}
+          </p>
+        )}
+      </div>
+
+      <div
+        class:list={[
+          'grid gap-6',
+          videos.length > 1 ? 'md:grid-cols-2' : 'max-w-3xl',
+        ]}
+      >
+        {videos.map(video => (
+          <figure class="overflow-hidden rounded-xl border border-neutral-400/40 bg-neutral-100/60 dark:border-neutral-700 dark:bg-neutral-900/40">
+            {/* La vignette EST le bouton : une seule cible, au clavier comme
+                à la souris. Remplacée par l'iframe au clic. */}
+            <div
+              class="video-slot relative aspect-video w-full"
+              data-embed-url={embedUrl(video)}
+              data-title={video.title}
+            >
+              <button
+                type="button"
+                class="video-play group flex h-full w-full flex-col items-center justify-center gap-3 bg-neutral-800 text-neutral-100 transition duration-300 hover:bg-neutral-700 focus-visible:ring-3 focus-visible:ring-orange-500 focus-visible:outline-hidden dark:bg-neutral-950 dark:hover:bg-neutral-900"
+              >
+                <span class="flex h-16 w-16 items-center justify-center rounded-full bg-orange-500 transition duration-300 group-hover:scale-105">
+                  <Icon name="arrowRight" class="h-7 w-7 text-neutral-50" />
+                </span>
+                <span class="px-4 text-center text-sm font-medium">
+                  {playLabel}
+                  {video.duration ? ` · ${video.duration}` : ''}
+                </span>
+              </button>
+            </div>
+
+            <figcaption class="p-6">
+              <h3 class="text-lg font-bold text-balance text-neutral-800 dark:text-neutral-200">
+                {video.title}
+              </h3>
+              <p class="mt-1 text-pretty text-neutral-700 dark:text-neutral-300">
+                {video.description}
+              </p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <p class="mt-6 max-w-prose text-sm text-neutral-600 dark:text-neutral-400">
+        {note}
+      </p>
+    </section>
+  )
+}
+
+<script>
+  import '@scripts/videoEmbed.js';
+</script>

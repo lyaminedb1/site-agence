@@ -1,0 +1,47 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import MainSection from '@components/ui/blocks/MainSection.astro';
+import CheckList from '@components/sections/agency/CheckList.astro';
+import BookingEmbed from '@components/sections/agency/BookingEmbed.astro';
+import { getCopy } from '@/copy';
+import type { MarketingLocale } from '@utils/locale';
+
+/**
+ * Page de prise de rendez-vous. L'ordre compte : les critères d'éligibilité
+ * passent AVANT le calendrier. L'objectif n'est pas de maximiser les
+ * réservations mais d'écarter celles qui ne mèneront nulle part, puisque
+ * chaque rendez-vous non éligible est du temps non payé.
+ */
+interface Props {
+  locale: MarketingLocale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale).rendezVous;
+---
+
+<MainLayout title={copy.title} description={copy.subTitle}>
+  <MainSection title={copy.title} subTitle={copy.subTitle} />
+
+  <CheckList
+    title={copy.criteres.title}
+    subTitle={copy.criteres.subTitle}
+    items={copy.criteres.items}
+    icon="checkCircle"
+  />
+
+  <CheckList
+    title={copy.apporter.title}
+    items={copy.apporter.items}
+    icon="clipboard"
+  />
+
+  <BookingEmbed
+    loadButton={copy.load.button}
+    loadNote={copy.load.note}
+    fallbackTitle={copy.fallback.title}
+    fallbackContent={copy.fallback.content}
+    directLinkLabel={copy.fallback.directLink}
+    rgpdNotice={copy.rgpd}
+  />
+</MainLayout>

@@ -1,51 +1,39 @@
 /**
- * Marketing-site locale module.
+ * Locale du site.
  *
- * Owns everything the marketing pages (`src/pages/` and `src/pages/fr/`)
- * need to know about locales: which ones exist, how to resolve the current
- * one from a request, how to localise a path, and how to find the same page
- * in another locale. Nothing else in the codebase should parse `/fr` out of
- * a pathname or hard-code a locale prefix.
+ * Le site est monolingue (français). Le module est conservé parce que la mise
+ * en page, les métadonnées et le sitemap en dépendent, et parce qu'ajouter une
+ * langue plus tard ne demandera que d'étendre `MARKETING_LOCALES`.
  *
- * Docs (Starlight) have their own locale handling; this module is not used
- * there.
- *
- * Every function here is pure so it can be unit-tested without Astro.
+ * Toutes les fonctions sont pures, donc testables sans Astro.
  */
 
-export const MARKETING_LOCALES = ['en', 'fr'] as const;
+export const MARKETING_LOCALES = ['fr'] as const;
 export type MarketingLocale = (typeof MARKETING_LOCALES)[number];
 
-export const DEFAULT_LOCALE: MarketingLocale = 'en';
+export const DEFAULT_LOCALE: MarketingLocale = 'fr';
 
-/** Locales that carry a URL prefix (every locale except the default). */
+/** Locales portant un préfixe d'URL (toutes sauf la locale par défaut). */
 const PREFIXED_LOCALES: readonly MarketingLocale[] = MARKETING_LOCALES.filter(
   locale => locale !== DEFAULT_LOCALE
 );
 
-/** Per-locale constants: display label, language tags and Intl tag. */
+/** Constantes par locale : libellé, balises de langue, étiquette Intl. */
 export const LOCALE_INFO: Record<
   MarketingLocale,
   {
-    /** Human label for the language picker. */
+    /** Libellé lisible, pour un éventuel sélecteur de langue. */
     label: string;
-    /** `<html lang>` and `hreflang` value. */
+    /** Valeur de `<html lang>` et de `hreflang`. */
     lang: string;
-    /** `og:locale` value. */
+    /** Valeur de `og:locale`. */
     ogLocale: string;
-    /** schema.org `inLanguage` value. */
+    /** Valeur de `inLanguage` (schema.org). */
     inLanguage: string;
-    /** BCP 47 tag for `Intl` formatting. */
+    /** Étiquette BCP 47 pour le formatage `Intl`. */
     intl: string;
   }
 > = {
-  en: {
-    label: 'English',
-    lang: 'en',
-    ogLocale: 'en_US',
-    inLanguage: 'en-US',
-    intl: 'en-US',
-  },
   fr: {
     label: 'Français',
     lang: 'fr',
@@ -63,12 +51,9 @@ export function isMarketingLocale(value: unknown): value is MarketingLocale {
 }
 
 /**
- * Split a pathname into the locale it is prefixed with and the rest of the
- * path. The default locale has no prefix.
- *
- *   '/fr/blog/post-1/' -> { locale: 'fr', path: '/blog/post-1/' }
- *   '/fr'              -> { locale: 'fr', path: '/' }
- *   '/blog/'           -> { locale: 'en', path: '/blog/' }
+ * Sépare un chemin en la locale qui le préfixe et le reste du chemin.
+ * La locale par défaut n'a pas de préfixe, donc en site monolingue le chemin
+ * est toujours renvoyé tel quel.
  */
 export function splitLocale(pathname: string): {
   locale: MarketingLocale;
@@ -85,11 +70,7 @@ export function splitLocale(pathname: string): {
   return { locale: DEFAULT_LOCALE, path: normalized };
 }
 
-/**
- * Resolve the locale of the current request. The pathname is authoritative
- * for marketing pages; `Astro.currentLocale` (driven by Starlight's i18n
- * config) is only a fallback.
- */
+/** Résout la locale de la requête courante. */
 export function resolveLocale(
   pathname: string,
   currentLocale?: string | undefined
@@ -101,12 +82,8 @@ export function resolveLocale(
 }
 
 /**
- * Build a site-relative path for a locale.
- *
- *   localePath('fr', '/products')  -> '/fr/products'
- *   localePath('en', '/products')  -> '/products'
- *   localePath('fr')               -> '/fr'
- *   localePath('fr', '#')          -> '#'   (fragments and absolute URLs pass through)
+ * Construit un chemin relatif au site pour une locale.
+ * Les fragments et les URL absolues passent tels quels.
  */
 export function localePath(locale: MarketingLocale, path = '/'): string {
   if (path.startsWith('#') || /^[a-z]+:/i.test(path)) return path;
@@ -116,10 +93,7 @@ export function localePath(locale: MarketingLocale, path = '/'): string {
   return `/${locale}${clean}`;
 }
 
-/**
- * The same page in every marketing locale, for hreflang links and the
- * language picker. Works from any localised or unlocalised pathname.
- */
+/** La même page dans chaque locale, pour les liens hreflang. */
 export function alternatePaths(
   pathname: string
 ): Record<MarketingLocale, string> {

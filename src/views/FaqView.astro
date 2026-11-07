@@ -1,0 +1,35 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import MainSection from '@components/ui/blocks/MainSection.astro';
+import FAQ from '@components/sections/misc/FAQ.astro';
+import HeroSectionAlt from '@components/sections/landing/HeroSectionAlt.astro';
+import { getCopy } from '@/copy';
+import { localePath, type MarketingLocale } from '@utils/locale';
+
+/**
+ * Page questions fréquentes.
+ *
+ * Avancée au lancement — et non différée comme une FAQ ordinaire — parce que
+ * deux de ses réponses ne peuvent pas attendre : la fenêtre d'attribution et
+ * la règle en cas de remboursement. Annoncer « payé à la vente signée » sans
+ * ces deux précisions crée une attente que le contrat démentira au premier cas.
+ */
+interface Props {
+  locale: MarketingLocale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale).faq;
+---
+
+<MainLayout title={copy.title} description={copy.subTitle}>
+  <MainSection title={copy.title} subTitle={copy.subTitle} />
+
+  <FAQ faqs={copy.groups} />
+
+  <HeroSectionAlt
+    title={copy.ctaBand.title}
+    subTitle={copy.ctaBand.subTitle}
+    url={localePath(locale, '/rendez-vous')}
+  />
+</MainLayout>

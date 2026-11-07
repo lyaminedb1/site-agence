@@ -1,0 +1,56 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import MainSection from '@components/ui/blocks/MainSection.astro';
+import FeaturesGeneral from '@components/sections/features/FeaturesGeneral.astro';
+import ProseSection from '@components/sections/agency/ProseSection.astro';
+import HeroSectionAlt from '@components/sections/landing/HeroSectionAlt.astro';
+import { getCopy } from '@/copy';
+import { localePath, type MarketingLocale } from '@utils/locale';
+
+/**
+ * Page méthode. Elle porte la crédibilité du site : sans référence client,
+ * c'est la précision du processus qui tient lieu de preuve.
+ */
+interface Props {
+  locale: MarketingLocale;
+}
+
+const { locale } = Astro.props;
+const copy = getCopy(locale).methode;
+---
+
+<MainLayout title={copy.title} description={copy.subTitle}>
+  <MainSection
+    title={copy.title}
+    subTitle={copy.subTitle}
+    cta={{ title: copy.cta, url: localePath(locale, '/rendez-vous') }}
+  />
+
+  <FeaturesGeneral
+    title={copy.etapes.title}
+    subTitle={copy.etapes.subTitle}
+    features={copy.etapes.items}
+  />
+
+  <ProseSection
+    title={copy.qualifie.title}
+    content={copy.qualifie.subTitle}
+  />
+
+  <FeaturesGeneral
+    title={copy.attendu.title}
+    subTitle={copy.attendu.subTitle}
+    features={copy.attendu.items}
+  />
+
+  <ProseSection
+    title={copy.conformite.title}
+    content={copy.conformite.subTitle}
+  />
+
+  <HeroSectionAlt
+    title={copy.ctaBand.title}
+    subTitle={copy.ctaBand.subTitle}
+    url={localePath(locale, '/rendez-vous')}
+  />
+</MainLayout>

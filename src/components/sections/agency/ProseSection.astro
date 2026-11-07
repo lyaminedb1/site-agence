@@ -1,0 +1,28 @@
+---
+/**
+ * Un titre et un paragraphe. Sert aux passages qui doivent se lire comme un
+ * engagement écrit (définition du rendez-vous qualifié, conformité, capacité)
+ * et non comme un argument marketing découpé en cartes.
+ */
+interface Props {
+  title: string;
+  content: string;
+}
+
+const { title, content } = Astro.props;
+---
+
+<section class="mx-auto max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+  <div class="max-w-(--breakpoint-md)">
+    <h2
+      class="mb-4 text-3xl font-extrabold tracking-tight text-balance text-neutral-800 dark:text-neutral-200"
+    >
+      {title}
+    </h2>
+    <p
+      class="max-w-prose font-normal text-pretty text-neutral-600 sm:text-lg dark:text-neutral-400"
+    >
+      {content}
+    </p>
+  </div>
+</section>

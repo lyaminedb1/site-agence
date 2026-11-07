@@ -1,0 +1,33 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import MainSection from '@components/ui/blocks/MainSection.astro';
+import ProseSection from '@components/sections/agency/ProseSection.astro';
+import { getCopy } from '@/copy';
+import type { MarketingLocale } from '@utils/locale';
+
+/**
+ * Pages légales : mentions légales et politique de confidentialité.
+ *
+ * ⚠️ Tant que les blocs portent des valeurs d'attente, le site ne doit pas
+ * être rendu public. Les mentions légales sont obligatoires, et la politique
+ * de confidentialité doit nommer chaque sous-traitant réellement utilisé,
+ * notamment le prestataire de réservation établi hors Union européenne.
+ */
+interface Props {
+  locale: MarketingLocale;
+  page: 'mentions' | 'confidentialite';
+}
+
+const { locale, page } = Astro.props;
+const copy = getCopy(locale).legal[page];
+---
+
+<MainLayout title={copy.title} description={copy.subTitle}>
+  <MainSection title={copy.title} subTitle={copy.subTitle} />
+
+  {
+    copy.blocks.map(block => (
+      <ProseSection title={block.heading} content={block.content} />
+    ))
+  }
+</MainLayout>

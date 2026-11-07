@@ -1,24 +1,23 @@
 ---
 import MainLayout from '@/layouts/MainLayout.astro';
-import HeroSection from '@components/sections/landing/HeroSection.astro';
-import HeroSectionAlt from '@components/sections/landing/HeroSectionAlt.astro';
-import ClientsSection from '@components/sections/landing/ClientsSection.astro';
+import MainSection from '@components/ui/blocks/MainSection.astro';
 import FeaturesGeneral from '@components/sections/features/FeaturesGeneral.astro';
-import FeaturesNavs from '@components/sections/features/FeaturesNavs.astro';
-import TestimonialsSection from '@components/sections/testimonials/TestimonialsSection.astro';
-import PricingSection from '@components/sections/pricing/PricingSection.astro';
+import FeaturesStats from '@components/sections/features/FeaturesStats.astro';
 import FAQ from '@components/sections/misc/FAQ.astro';
-import AnnouncementBanner from '@components/ui/banners/AnnouncementBanner.astro';
-import heroImage from '@images/hero-image.avif';
-import featureImage from '@images/features-image.avif';
-import construction from '@images/construction-image.avif';
-import tools from '@images/automated-tools.avif';
-import dashboard from '@images/dashboard-image.avif';
-import { partnersData } from '@data/constants';
+import HeroSectionAlt from '@components/sections/landing/HeroSectionAlt.astro';
+import SecondaryCTA from '@components/ui/buttons/SecondaryCTA.astro';
+import CriteriaLists from '@components/sections/agency/CriteriaLists.astro';
+import VideoSection from '@components/sections/agency/VideoSection.astro';
+import { VIDEOS } from '@data/constants';
 import { getCopy } from '@/copy';
 import { localePath, type MarketingLocale } from '@utils/locale';
 
-/** The home page in one locale. Copy comes from the locale's copy table. */
+/**
+ * Page d'accueil. L'ordre des sections suit l'inventaire : promesse,
+ * modèle de commission, filtre d'éligibilité, méthode, fondateurs, questions,
+ * appel à l'action. Les questions d'attribution et de remboursement sont
+ * volontairement sur l'accueil et pas seulement en page FAQ.
+ */
 interface Props {
   locale: MarketingLocale;
 }
@@ -26,95 +25,71 @@ interface Props {
 const { locale } = Astro.props;
 const t = getCopy(locale);
 const copy = t.home;
-
-const avatarSrcs: Array<string> = [
-  'https://images.unsplash.com/photo-1568602471122-7832951cc4c5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=facearea&facepad=2&w=300&h=300&q=80',
-  'https://images.unsplash.com/photo-1531927557220-a9e23c1e4794?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=facearea&facepad=2&w=300&h=300&q=80',
-  'https://images.unsplash.com/photo-1541101767792-f9b2b1c4f127?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&&auto=format&fit=facearea&facepad=3&w=300&h=300&q=80',
-  'https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=facearea&facepad=2&w=300&h=300&q=80',
-];
-
-const testimonials = copy.testimonials.quotes.map(quote => ({
-  ...quote,
-  avatarSrc:
-    'https://images.unsplash.com/photo-1593104547489-5cfb3839a3b5?q=80&w=1453&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D8&auto=format&fit=facearea&facepad=2&w=320&h=320&q=80',
-}));
 ---
 
 <MainLayout>
-  <AnnouncementBanner
-    btnId="dismiss-button"
-    btnTitle={copy.banner}
-    url="https://github.com/mearashadowfax/ScrewFast"
-  />
-
-  <HeroSection
+  <MainSection
     title={copy.hero.title}
     subTitle={copy.hero.subTitle}
-    primaryBtn={copy.hero.primaryBtn}
-    primaryBtnURL={localePath(locale, '/products')}
-    secondaryBtn={copy.hero.secondaryBtn}
-    secondaryBtnURL={localePath(locale, '/contact')}
-    withReview={true}
-    avatars={avatarSrcs}
-    rating={copy.hero.rating}
-    starCount={4}
-    reviews={copy.hero.reviews}
-    src={heroImage}
-    alt={copy.hero.imageAlt}
+    cta={{
+      title: copy.hero.primaryBtn,
+      url: localePath(locale, '/rendez-vous'),
+    }}
   />
 
-  <ClientsSection
-    title={copy.clients.title}
-    subTitle={copy.clients.subTitle}
-    partners={partnersData}
-  />
+  <div class="mx-auto max-w-[85rem] px-4 sm:px-6 lg:px-8">
+    <SecondaryCTA
+      title={copy.hero.secondaryBtn}
+      url={localePath(locale, '/methode')}
+    />
+  </div>
 
   <FeaturesGeneral
-    title={copy.featuresGeneral.title}
-    subTitle={copy.featuresGeneral.subTitle}
-    src={featureImage}
-    alt={copy.featuresGeneral.imageAlt}
-    features={t.data.features}
+    title={copy.commission.title}
+    subTitle={copy.commission.subTitle}
+    features={copy.commission.points}
   />
 
-  <FeaturesNavs
-    title={copy.featuresNavs.title}
-    tabs={[
-      {
-        ...copy.featuresNavs.tabs.tools,
-        svg: 'tools',
-        src: tools,
-        first: true,
-      },
-      {
-        ...copy.featuresNavs.tabs.dashboard,
-        svg: 'dashboard',
-        src: dashboard,
-        second: true,
-      },
-      {
-        ...copy.featuresNavs.tabs.features,
-        svg: 'house',
-        src: construction,
-      },
-    ]}
+  <CriteriaLists
+    title={copy.pourQui.title}
+    subTitle={copy.pourQui.subTitle}
+    oui={copy.pourQui.oui}
+    non={copy.pourQui.non}
   />
 
-  <TestimonialsSection
-    title={copy.testimonials.title}
-    subTitle={copy.testimonials.subTitle}
-    testimonials={testimonials}
-    statistics={copy.testimonials.statistics}
+  <FeaturesStats
+    title={copy.methode.title}
+    subTitle={copy.methode.subTitle}
+    stats={copy.methode.stats}
+    mainStatTitle={copy.methode.mainStatTitle}
+    mainStatSubTitle={copy.methode.mainStatSubTitle}
   />
 
-  <PricingSection pricing={t.data.pricing} />
+  {/* Emplacement vidéo : ne s'affiche que lorsqu'une vidéo est déclarée dans
+      `VIDEOS` (src/data_files/constants.ts). Tant que la liste est vide, la
+      section n'existe pas dans le HTML — pas de cadre vide en production. */}
+  <VideoSection
+    title={copy.videos.title}
+    subTitle={copy.videos.subTitle}
+    playLabel={copy.videos.playLabel}
+    note={copy.videos.note}
+    videos={VIDEOS}
+  />
 
-  <FAQ title={copy.faqTitle} faqs={t.data.faqs} />
+  {/* Extrait seulement : les huit réponses vivent sur /faq, une seule URL
+      doit porter ce contenu. */}
+  <FAQ
+    title={copy.faqTitle}
+    faqs={{ ...t.faq.groups, faqs: t.faq.groups.faqs.slice(0, 3) }}
+  />
+
+  <div class="mx-auto max-w-[85rem] px-4 sm:px-6 lg:px-8">
+    <SecondaryCTA title={copy.faqLink} url={localePath(locale, '/faq')} />
+  </div>
 
   <HeroSectionAlt
     title={copy.heroAlt.title}
     subTitle={copy.heroAlt.subTitle}
-    url="https://github.com/mearashadowfax/ScrewFast"
+    url={localePath(locale, '/rendez-vous')}
   />
 </MainLayout>

@@ -1,56 +1,56 @@
 /**
- * Navigation structure shared by every locale: stable ids, unlocalised paths
- * and social URLs. The label for each id lives in the copy tables
- * (`copy.nav.labels`, `copy.nav.footer.sections`), so translators never touch
- * a path and code never keys on a translated label.
+ * Structure de navigation : identifiants stables et chemins.
+ * Les libellés vivent dans la table de copy (`copy.nav.labels`,
+ * `copy.nav.footer.*`), pour qu'un chemin ne dépende jamais d'un texte.
+ *
+ * `/rendez-vous` n'est pas dans `navLinks` : c'est le bouton d'appel à
+ * l'action de la barre de navigation, pas un lien de menu parmi d'autres.
  */
-export type NavLinkId = 'home' | 'products' | 'services' | 'blog' | 'contact';
+export type NavLinkId = 'home' | 'methode' | 'agence' | 'faq';
 
 export const navLinks: { id: NavLinkId; path: string }[] = [
   { id: 'home', path: '/' },
-  { id: 'products', path: '/products' },
-  { id: 'services', path: '/services' },
-  { id: 'blog', path: '/blog' },
-  { id: 'contact', path: '/contact' },
+  { id: 'methode', path: '/methode' },
+  { id: 'agence', path: '/qui-sommes-nous' },
+  { id: 'faq', path: '/faq' },
 ];
 
-export type FooterSectionId = 'ecosystem' | 'company';
+export type FooterSectionId = 'agence' | 'legal';
 export type FooterLinkId =
-  | 'documentation'
-  | 'tools'
-  | 'services'
-  | 'about'
-  | 'blog'
-  | 'careers'
-  | 'customers';
+  | 'methode'
+  | 'quiSommesNous'
+  | 'faq'
+  | 'rendezVous'
+  | 'mentions'
+  | 'confidentialite';
 
 export const footerSections: {
   id: FooterSectionId;
-  links: { id: FooterLinkId; path: string; badge?: 'hiring' }[];
+  links: { id: FooterLinkId; path: string }[];
 }[] = [
   {
-    id: 'ecosystem',
+    id: 'agence',
     links: [
-      { id: 'documentation', path: '/welcome-to-docs/' },
-      { id: 'tools', path: '/products' },
-      { id: 'services', path: '/services' },
+      { id: 'methode', path: '/methode' },
+      { id: 'quiSommesNous', path: '/qui-sommes-nous' },
+      { id: 'faq', path: '/faq' },
+      { id: 'rendezVous', path: '/rendez-vous' },
     ],
   },
   {
-    id: 'company',
+    id: 'legal',
     links: [
-      { id: 'about', path: '#' },
-      { id: 'blog', path: '/blog' },
-      { id: 'careers', path: '#', badge: 'hiring' },
-      { id: 'customers', path: '#' },
+      { id: 'mentions', path: '/mentions-legales' },
+      { id: 'confidentialite', path: '/confidentialite' },
     ],
   },
 ];
 
+/**
+ * Réseaux sociaux. À remplacer par les vrais comptes, ou à retirer :
+ * un lien social qui pointe vers un profil vide coûte plus qu'il ne rapporte.
+ */
 export const socialLinks = {
-  facebook: 'https://www.facebook.com/',
-  x: 'https://twitter.com/',
-  github: 'https://github.com/mearashadowfax/ScrewFast',
-  google: 'https://www.google.com/',
-  slack: 'https://slack.com/',
+  linkedIn: 'https://www.linkedin.com/',
+  x: 'https://x.com/',
 };
