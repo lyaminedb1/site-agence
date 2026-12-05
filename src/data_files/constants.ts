@@ -11,7 +11,7 @@ export const SITE = {
   description:
     "Nous qualifions vos prospects et posons les rendez-vous dans l'agenda de votre closer. Vous ne payez que lorsqu'une vente est signée.",
   descriptionShort:
-    "Rendez-vous qualifiés pour offres high-ticket. Payé uniquement quand une vente est signée.",
+    'Rendez-vous qualifiés pour offres high-ticket. Payé uniquement quand une vente est signée.',
   // TODO: domaine réel (doit correspondre à `site` dans astro.config.mjs)
   url: 'https://exemple-agence.fr',
   author: 'Agence Setting',
