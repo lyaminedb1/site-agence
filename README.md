@@ -37,16 +37,16 @@ ainsi une vérification exécutable plutôt qu'une liste qu'on oublie.
 
 Le site est fonctionnel mais **il ne doit pas être publié en l'état**.
 
-| # | Quoi | Où |
-|---|---|---|
-| 1 | Nom de l'agence, domaine, coordonnées réelles | `src/data_files/constants.ts` (`SITE`, `CONTACT`) |
-| 2 | Même domaine dans la config | `astro.config.mjs` (`site`) |
-| 3 | Identifiant Cal.com réel | `src/data_files/constants.ts` (`BOOKING.calLink`) |
-| 4 | Prénoms, noms, parcours et **photos** des deux associés | `src/copy/fr.ts` → `agence.membres` |
-| 5 | Mentions légales complètes (SIRET, régime de TVA, hébergeur, médiateur) | `src/copy/fr.ts` → `legal.mentions` |
-| 6 | Politique de confidentialité : nommer chaque sous-traitant et les transferts hors UE | `src/copy/fr.ts` → `legal.confidentialite` |
-| 7 | Comptes sociaux réels, ou retirer les liens | `src/data_files/navigation.ts` |
-| 8 | Vrai logo et vraie icône | `src/components/BrandLogo.astro`, `scripts/generate-icons.mjs` |
+| #   | Quoi                                                                                 | Où                                                             |
+| --- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------- |
+| 1   | Nom de l'agence, domaine, coordonnées réelles                                        | `src/data_files/constants.ts` (`SITE`, `CONTACT`)              |
+| 2   | Même domaine dans la config                                                          | `astro.config.mjs` (`site`)                                    |
+| 3   | Identifiant Cal.com réel                                                             | `src/data_files/constants.ts` (`BOOKING.calLink`)              |
+| 4   | Prénoms, noms, parcours et **photos** des deux associés                              | `src/copy/fr.ts` → `agence.membres`                            |
+| 5   | Mentions légales complètes (SIRET, régime de TVA, hébergeur, médiateur)              | `src/copy/fr.ts` → `legal.mentions`                            |
+| 6   | Politique de confidentialité : nommer chaque sous-traitant et les transferts hors UE | `src/copy/fr.ts` → `legal.confidentialite`                     |
+| 7   | Comptes sociaux réels, ou retirer les liens                                          | `src/data_files/navigation.ts`                                 |
+| 8   | Vrai logo et vraie icône                                                             | `src/components/BrandLogo.astro`, `scripts/generate-icons.mjs` |
 
 `pnpm test:ready` couvre les points 1 à 4 et 8 de ce tableau. Les points 5 et 6
 (mentions légales et politique de confidentialité) demandent une relecture
@@ -78,14 +78,14 @@ et `astro check` signalera chaque clé manquante.
 
 ## Les pages
 
-| Route | Rôle |
-|---|---|
-| `/` | Promesse, modèle de commission, filtre d'éligibilité, méthode, vidéos, extrait de FAQ |
-| `/methode` | Le processus en détail — il tient lieu de preuve tant qu'il n'y a pas de référence client |
-| `/qui-sommes-nous` | Les deux associés. Sans client à citer, c'est la seule chose vérifiable |
-| `/rendez-vous` | Critères d'éligibilité **puis** calendrier |
-| `/faq` | Dont la fenêtre d'attribution et la règle de remboursement |
-| `/mentions-legales`, `/confidentialite` | Obligatoire |
+| Route                                   | Rôle                                                                                      |
+| --------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `/`                                     | Promesse, modèle de commission, filtre d'éligibilité, méthode, vidéos, extrait de FAQ     |
+| `/methode`                              | Le processus en détail — il tient lieu de preuve tant qu'il n'y a pas de référence client |
+| `/qui-sommes-nous`                      | Les deux associés. Sans client à citer, c'est la seule chose vérifiable                   |
+| `/rendez-vous`                          | Critères d'éligibilité **puis** calendrier                                                |
+| `/faq`                                  | Dont la fenêtre d'attribution et la règle de remboursement                                |
+| `/mentions-legales`, `/confidentialite` | Obligatoire                                                                               |
 
 ## Ajouter une vidéo
 
