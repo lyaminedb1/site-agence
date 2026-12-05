@@ -25,9 +25,7 @@ const copy = getCopy(locale).legal[page];
 <MainLayout title={copy.title} description={copy.subTitle}>
   <MainSection title={copy.title} subTitle={copy.subTitle} />
 
-  {
-    copy.blocks.map(block => (
-      <ProseSection title={block.heading} content={block.content} />
-    ))
-  }
+  {copy.blocks.map(block => (
+    <ProseSection title={block.heading} content={block.content} />
+  ))}
 </MainLayout>
