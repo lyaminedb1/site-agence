@@ -33,7 +33,8 @@ async function htmlFiles(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const full = join(dir, entry.name);
     if (entry.isDirectory()) found.push(...(await htmlFiles(full)));
-    else if (/\.(html|xml|json|webmanifest)$/.test(entry.name)) found.push(full);
+    else if (/\.(html|xml|json|webmanifest)$/.test(entry.name))
+      found.push(full);
   }
   return found;
 }
@@ -67,7 +68,9 @@ if (problems.length) {
   for (const [reason, count] of byReason) {
     console.error(`  - ${reason} — ${count} page(s)`);
   }
-  console.error('\nVoir la liste « À faire avant toute mise en ligne » du README.\n');
+  console.error(
+    '\nVoir la liste « À faire avant toute mise en ligne » du README.\n'
+  );
   process.exit(1);
 }
 
