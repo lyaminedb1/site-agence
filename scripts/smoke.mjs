@@ -47,7 +47,8 @@ for (const page of PAGES) {
   }
   const html = await readFile(file, 'utf8');
 
-  if (!/<title>[^<]{10,}<\/title>/.test(html)) fail(page, 'titre absent ou trop court');
+  if (!/<title>[^<]{10,}<\/title>/.test(html))
+    fail(page, 'titre absent ou trop court');
   // Le minifieur réordonne les attributs : on ne peut pas présumer que
   // `name` précède `content`.
   const descriptionTag = [...html.matchAll(/<meta\b[^>]*>/g)]
@@ -61,10 +62,14 @@ for (const page of PAGES) {
 
 // Le repli de la page de rendez-vous doit être dans le HTML servi, pas injecté
 // par un script.
-const booking = await readFile(fileFor('/rendez-vous/'), 'utf8').catch(() => '');
+const booking = await readFile(fileFor('/rendez-vous/'), 'utf8').catch(
+  () => ''
+);
 if (booking) {
-  if (!/href="tel:/.test(booking)) fail('/rendez-vous/', 'numéro de téléphone absent du HTML');
-  if (!/href="mailto:/.test(booking)) fail('/rendez-vous/', 'adresse e-mail absente du HTML');
+  if (!/href="tel:/.test(booking))
+    fail('/rendez-vous/', 'numéro de téléphone absent du HTML');
+  if (!/href="mailto:/.test(booking))
+    fail('/rendez-vous/', 'adresse e-mail absente du HTML');
   if (!/https:\/\/cal\.com\//.test(booking))
     fail('/rendez-vous/', 'lien direct vers le calendrier absent du HTML');
 }
