@@ -72,7 +72,7 @@ export const fr = {
     title: 'Page introuvable',
     subTitle: "Cette page n'existe pas.",
     content:
-      "Le lien est peut-être périmé. Les pages utiles sont accessibles depuis la navigation, et la prise de rendez-vous reste ouverte.",
+      'Le lien est peut-être périmé. Les pages utiles sont accessibles depuis la navigation, et la prise de rendez-vous reste ouverte.',
     goHome: "Retour à l'accueil",
     goBack: 'Page précédente',
   },
@@ -101,14 +101,14 @@ export const fr = {
         {
           heading: `Attribution sur ${CRITERIA.attributionDays} jours`,
           content:
-            "Chaque rendez-vous est consigné le jour où il est posé. Une vente conclue dans les " +
+            'Chaque rendez-vous est consigné le jour où il est posé. Une vente conclue dans les ' +
             `${CRITERIA.attributionDays} jours nous est due, au-delà elle ne l'est pas. Écrit d'avance, jamais renégocié après coup.`,
           svg: 'clipboard',
         },
         {
           heading: `Remboursement sous ${CRITERIA.refundDays} jours : commission reprise`,
           content:
-            "Si votre client se rétracte dans ce délai, nous ne gardons rien. Nous sommes payés sur des ventes qui tiennent.",
+            'Si votre client se rétracte dans ce délai, nous ne gardons rien. Nous sommes payés sur des ventes qui tiennent.',
           svg: 'checkCircle',
         },
       ],
@@ -124,15 +124,17 @@ export const fr = {
           `votre offre se vend au moins ${CRITERIA.ticketMin} hors taxes, idéalement ${CRITERIA.ticketTarget} ;`,
           "un closer est déjà en place — vous, ou quelqu'un de votre équipe ;",
           `ce closer connaît son taux de transformation, et il est d'au moins ${CRITERIA.closingMin} sur rendez-vous qualifiés ;`,
-          "votre offre a déjà été vendue plusieurs fois, et il existe un flux à travailler : messages, commentaires, liste, formulaires.",
+          'votre offre a déjà été vendue plusieurs fois, et il existe un flux à travailler : messages, commentaires, liste, formulaires.',
         ],
       },
       non: {
-        heading: "Nous dirons non si",
+        heading: 'Nous dirons non si',
         items: [
-          "votre offre est à moins de " + CRITERIA.ticketMin + " : la commission ne couvrirait pas le travail ;",
-          "personne ne close : nous qualifions et posons des rendez-vous, nous ne vendons pas à votre place ;",
-          "personne ne sait combien de rendez-vous se transforment : sans mesure, aucun des deux ne peut piloter ;",
+          'votre offre est à moins de ' +
+            CRITERIA.ticketMin +
+            ' : la commission ne couvrirait pas le travail ;',
+          'personne ne close : nous qualifions et posons des rendez-vous, nous ne vendons pas à votre place ;',
+          'personne ne sait combien de rendez-vous se transforment : sans mesure, aucun des deux ne peut piloter ;',
           "l'offre n'a jamais été vendue : notre travail n'est pas de valider votre produit.",
         ],
       },
@@ -143,20 +145,35 @@ export const fr = {
       subTitle:
         "Quatre étapes, sans zone d'ombre. Le détail de chacune est sur la page méthode.",
       stats: [
-        { stat: '1', description: "Appel d'évaluation : vos chiffres, nos critères. Vingt minutes, et un non est une réponse acceptable des deux côtés." },
-        { stat: '2', description: 'Cadrage écrit : canaux, critères de qualification, fait générateur de la commission, fenêtre d’attribution.' },
-        { stat: '3', description: 'Nous travaillons vos conversations et posons les rendez-vous directement dans l’agenda du closer.' },
-        { stat: '4', description: 'Point mensuel sur pièces : rendez-vous posés, présentés, ventes signées, commission due.' },
+        {
+          stat: '1',
+          description:
+            "Appel d'évaluation : vos chiffres, nos critères. Vingt minutes, et un non est une réponse acceptable des deux côtés.",
+        },
+        {
+          stat: '2',
+          description:
+            'Cadrage écrit : canaux, critères de qualification, fait générateur de la commission, fenêtre d’attribution.',
+        },
+        {
+          stat: '3',
+          description:
+            'Nous travaillons vos conversations et posons les rendez-vous directement dans l’agenda du closer.',
+        },
+        {
+          stat: '4',
+          description:
+            'Point mensuel sur pièces : rendez-vous posés, présentés, ventes signées, commission due.',
+        },
       ],
       mainStatTitle: '0 €',
-      mainStatSubTitle:
-        "ce que vous payez tant qu'aucune vente n'est signée.",
+      mainStatSubTitle: "ce que vous payez tant qu'aucune vente n'est signée.",
     },
 
     videos: {
       title: 'À voir',
       subTitle:
-        "Une étude de cas filmée et une présentation de la méthode, pour juger sur pièces plutôt que sur une page web.",
+        'Une étude de cas filmée et une présentation de la méthode, pour juger sur pièces plutôt que sur une page web.',
       playLabel: 'Lancer la vidéo',
       note: "Les vidéos sont hébergées par un service tiers. Rien ne lui est demandé tant que vous n'avez pas lancé la lecture.",
     },
@@ -175,7 +192,7 @@ export const fr = {
   methode: {
     title: 'Méthode',
     subTitle:
-      "Sans client à citer, la seule chose qui vaut quelque chose est la précision de ce que nous faisons. Voici donc le processus entier, y compris ce que nous attendons de vous.",
+      'Sans client à citer, la seule chose qui vaut quelque chose est la précision de ce que nous faisons. Voici donc le processus entier, y compris ce que nous attendons de vous.',
     cta: 'Prendre rendez-vous',
 
     etapes: {
@@ -210,7 +227,7 @@ export const fr = {
     },
 
     qualifie: {
-      title: "Ce que nous appelons un rendez-vous qualifié",
+      title: 'Ce que nous appelons un rendez-vous qualifié',
       subTitle:
         "C'est la définition qui évite toutes les disputes ultérieures, donc elle est écrite au contrat. Un rendez-vous qualifié réunit quatre conditions : la personne a un besoin que votre offre traite, elle a la capacité de payer le ticket, elle décide seule ou avec un décideur présent à l'appel, et elle a confirmé un créneau précis. Un rendez-vous qui ne réunit pas les quatre n'est pas qualifié et ne nous est pas dû.",
     },
@@ -234,8 +251,7 @@ export const fr = {
         },
         {
           heading: 'Un closer qui tient son taux',
-          content:
-            `Nous livrons des rendez-vous qualifiés ; les transformer est votre métier. Si après 40 rendez-vous présentés la transformation reste sous ${'12 %'}, nous pouvons sortir ou revoir la formule — préavis de 30 jours. Un point d'étape est prévu dès 20 rendez-vous.`,
+          content: `Nous livrons des rendez-vous qualifiés ; les transformer est votre métier. Si après 40 rendez-vous présentés la transformation reste sous ${'12 %'}, nous pouvons sortir ou revoir la formule — préavis de 30 jours. Un point d'étape est prévu dès 20 rendez-vous.`,
           svg: 'verified',
         },
       ],
@@ -273,7 +289,7 @@ export const fr = {
       {
         heading: 'Prénom Nom — à compléter',
         content:
-          "Même chose pour le second associé. Une photo de chacun, pas une illustration.",
+          'Même chose pour le second associé. Une photo de chacun, pas une illustration.',
         svg: 'user',
       },
     ],
@@ -310,7 +326,7 @@ export const fr = {
         `Votre offre se vend au moins ${CRITERIA.ticketMin} hors taxes.`,
         "Un closer est en place : vous, ou quelqu'un de votre équipe.",
         `Son taux de transformation sur rendez-vous qualifiés est connu, et d'au moins ${CRITERIA.closingMin}.`,
-        "Votre offre a déjà été vendue plusieurs fois et il existe un flux de conversations à travailler.",
+        'Votre offre a déjà été vendue plusieurs fois et il existe un flux de conversations à travailler.',
       ],
     },
 
@@ -347,18 +363,16 @@ export const fr = {
         "Posez-la pendant l'appel d'évaluation : vingt minutes, et nous répondons aussi à celles qui fâchent.",
     },
     subTitle:
-      "Les deux premières réponses sont celles qui comptent : ce sont elles qui créent les litiges quand elles ne sont pas écrites avant de commencer.",
+      'Les deux premières réponses sont celles qui comptent : ce sont elles qui créent les litiges quand elles ne sont pas écrites avant de commencer.',
     groups: {
       faqs: [
         {
           question: `Sur quelle durée une vente vous est-elle due ?`,
-          answer:
-            `${CRITERIA.attributionDays} jours à compter du rendez-vous posé. Chaque rendez-vous est consigné le jour même, avec le nom du prospect, la date et le canal. Une vente signée dans cette fenêtre nous est due ; au-delà, non. La liste des prospects déjà présents à votre pipeline est établie et signée le premier jour, ce qui évite d'avoir à discuter après coup de qui a amené qui.`,
+          answer: `${CRITERIA.attributionDays} jours à compter du rendez-vous posé. Chaque rendez-vous est consigné le jour même, avec le nom du prospect, la date et le canal. Une vente signée dans cette fenêtre nous est due ; au-delà, non. La liste des prospects déjà présents à votre pipeline est établie et signée le premier jour, ce qui évite d'avoir à discuter après coup de qui a amené qui.`,
         },
         {
           question: 'Et si le client se fait rembourser ?',
-          answer:
-            `Si le remboursement intervient dans les ${CRITERIA.refundDays} jours suivant la signature, la commission est reprise intégralement : nous ne gardons rien. Au-delà, elle est acquise — un abandon tardif relève de la relation client, pas de notre travail de qualification. Pour les paiements en plusieurs fois, la commission est calculée sur le montant signé et facturée en deux temps : la moitié à la signature, la moitié à l'encaissement de la deuxième mensualité.`,
+          answer: `Si le remboursement intervient dans les ${CRITERIA.refundDays} jours suivant la signature, la commission est reprise intégralement : nous ne gardons rien. Au-delà, elle est acquise — un abandon tardif relève de la relation client, pas de notre travail de qualification. Pour les paiements en plusieurs fois, la commission est calculée sur le montant signé et facturée en deux temps : la moitié à la signature, la moitié à l'encaissement de la deuxième mensualité.`,
         },
         {
           question: 'Pourquoi demandez-vous le taux de closing de mon closer ?',
@@ -405,12 +419,12 @@ export const fr = {
         {
           heading: 'Éditeur du site',
           content:
-            "Dénomination, forme juridique, adresse du siège, numéro SIRET, code APE, nom du responsable de la publication, adresse e-mail et numéro de téléphone. À compléter.",
+            'Dénomination, forme juridique, adresse du siège, numéro SIRET, code APE, nom du responsable de la publication, adresse e-mail et numéro de téléphone. À compléter.',
         },
         {
           heading: 'Régime de TVA',
           content:
-            "Mention applicable à votre régime, par exemple « TVA non applicable, article 293 B du CGI » en franchise en base. À compléter selon votre situation.",
+            'Mention applicable à votre régime, par exemple « TVA non applicable, article 293 B du CGI » en franchise en base. À compléter selon votre situation.',
         },
         {
           heading: 'Hébergeur',
@@ -425,7 +439,7 @@ export const fr = {
         {
           heading: 'Propriété intellectuelle',
           content:
-            "Les textes et éléments graphiques de ce site sont protégés. Toute reproduction sans autorisation est interdite.",
+            'Les textes et éléments graphiques de ce site sont protégés. Toute reproduction sans autorisation est interdite.',
         },
       ],
     },
@@ -433,7 +447,7 @@ export const fr = {
     confidentialite: {
       title: 'Politique de confidentialité',
       subTitle:
-        "Comment nous traitons les données que vous nous transmettez, et à qui elles sont communiquées.",
+        'Comment nous traitons les données que vous nous transmettez, et à qui elles sont communiquées.',
       // TODO: faire relire avant mise en ligne, et compléter chaque sous-traitant
       // réellement utilisé. Un transfert hors Union européenne doit être
       // mentionné, et un accord de sous-traitance récupéré auprès de chaque
@@ -447,7 +461,7 @@ export const fr = {
         {
           heading: 'Données collectées et finalité',
           content:
-            "Lorsque vous réservez un rendez-vous, nous collectons votre nom, votre adresse e-mail, votre numéro de téléphone si vous le renseignez, et les informations que vous fournissez sur votre activité. Ces données servent uniquement à organiser et à préparer ce rendez-vous.",
+            'Lorsque vous réservez un rendez-vous, nous collectons votre nom, votre adresse e-mail, votre numéro de téléphone si vous le renseignez, et les informations que vous fournissez sur votre activité. Ces données servent uniquement à organiser et à préparer ce rendez-vous.',
         },
         {
           heading: 'Base légale',
