@@ -19,7 +19,8 @@ const STROKE = '#fafafa';
 const ACCENT = '#ea580c';
 
 /** `padded` réduit la marque à 68 % pour tenir dans la zone sûre d'Android. */
-const mark = padded => `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+const mark =
+  padded => `<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
   <rect width="512" height="512" rx="${padded ? 0 : 96}" fill="${BACKGROUND}"/>
   <g transform="translate(256,256) scale(${padded ? 0.68 : 0.86}) translate(-256,-256)">
     <rect x="104" y="104" width="304" height="304" rx="72" fill="none" stroke="${STROKE}" stroke-width="34"/>
@@ -27,7 +28,9 @@ const mark = padded => `<svg xmlns="http://www.w3.org/2000/svg" width="512" heig
   </g>
 </svg>`;
 
-await sharp(Buffer.from(mark(false))).png().toFile('src/images/icon.png');
+await sharp(Buffer.from(mark(false)))
+  .png()
+  .toFile('src/images/icon.png');
 await sharp(Buffer.from(mark(true)))
   .png()
   .toFile('src/images/icon-maskable.png');
